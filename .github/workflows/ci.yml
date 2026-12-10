@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Verify published artifact contains the runtime entries
+        run: |
+          npm pack --dry-run | tee /tmp/pack.txt
+          grep -E "dist/index.js" /tmp/pack.txt
+          grep -E "openclaw.plugin.json" /tmp/pack.txt
+          grep -E "assets/icon.png" /tmp/pack.txt
+          grep -E "index.ts" /tmp/pack.txt
+          grep -E "types/openclaw-plugin-sdk.d.ts" /tmp/pack.txt

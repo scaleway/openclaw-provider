@@ -1,0 +1,62 @@
+{
+  "name": "@scaleway/openclaw-provider",
+  "version": "1.0.0",
+  "description": "Scaleway Generative APIs provider plugin for OpenClaw",
+  "type": "module",
+  "license": "MPL-2.0",
+  "author": "Scaleway",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scaleway/openclaw-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/scaleway/openclaw-provider/issues"
+  },
+  "homepage": "https://github.com/scaleway/openclaw-provider#readme",
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "scaleway",
+    "generative-apis",
+    "provider",
+    "models",
+    "eu"
+  ],
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "files": [
+    "index.ts",
+    "dist/",
+    "types/",
+    "openclaw.plugin.json",
+    "assets/"
+  ],
+  "scripts": {
+    "build": "esbuild index.ts --bundle --platform=neutral --format=esm --external:openclaw/* --outfile=dist/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.10",
+    "esbuild": "^0.25.0",
+    "openclaw": "2026.12.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  },
+  "openclaw": {
+    "extensions": ["./index.ts"],
+    "runtimeExtensions": ["./dist/index.js"],
+    "compat": {
+      "pluginApi": ">=2026.12.6",
+      "minGatewayVersion": "2026.12.6"
+    },
+    "build": {
+      "openclawVersion": "2026.12.6",
+      "pluginSdkVersion": "2026.12.6"
+    }
+  }
+}
