@@ -20,7 +20,7 @@ jobs:
       - run: npm run build
       - name: Verify published artifact contains the runtime entries
         run: |
-          npm pack --dry-run | tee /tmp/pack.txt
+          npm pack --dry-run 2>&1 | tee /tmp/pack.txt
           grep -E "dist/index.js" /tmp/pack.txt
           grep -E "openclaw.plugin.json" /tmp/pack.txt
           grep -E "assets/icon.png" /tmp/pack.txt
