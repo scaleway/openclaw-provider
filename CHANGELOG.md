@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-11
+
+- Rename the plugin display name to "OpenClaw Scaleway Provider". No functional
+  change: plugin id, package name, provider id, and model refs are unchanged.
+
 ## 1.0.0 — 2026-12-10
 
 Initial release.

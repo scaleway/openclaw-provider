@@ -1,7 +1,7 @@
 {
   "id": "scaleway",
   "categories": ["models"],
-  "name": "Scaleway",
+  "name": "OpenClaw Scaleway Provider",
   "description": "OpenClaw Scaleway Generative APIs provider plugin.",
   "activation": {
     "onStartup": false
